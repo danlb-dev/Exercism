@@ -16,9 +16,7 @@ public class SalaryCalculator {
     }
 
     public double finalSalary(int daysSkipped, int productsSold) {
-        double salMult = this.salaryMultiplier(daysSkipped);
-        double bonusMult = this.bonusMultiplier(productsSold);
-        double finalSal = salMult*1000 + bonusMult*productsSold;
+        double finalSal = this.salaryMultiplier(daysSkipped)*1000 + this.bonusForProductsSold(productsSold);
         return (finalSal < 2000 ? finalSal : 2000.00);
     }
 }
